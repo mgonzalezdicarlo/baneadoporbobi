@@ -1,7 +1,7 @@
 module.exports = {
     name: 'messageCreate',
     execute(message, client, prefix) {
-        console.log(`\n 📩  Received message: ${message.content}`); // Log the received message
+        console.log(`\n📩  Received message: ${message.content}`); // Log the received message
         console.log(`👤  Message author: ${message.author.tag}`); // Log the message author
 
         if (message.author.bot) {

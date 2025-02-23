@@ -6,7 +6,8 @@ const client = new Client({
     intents: [
         GatewayIntentBits.Guilds,
         GatewayIntentBits.GuildMessages,
-        GatewayIntentBits.MessageContent // Ensure this intent is included
+        GatewayIntentBits.MessageContent,
+        GatewayIntentBits.GuildMembers // Ensure this intent is included
     ]
 });
 

@@ -7,7 +7,8 @@ const client = new Client({
         GatewayIntentBits.Guilds,
         GatewayIntentBits.GuildMessages,
         GatewayIntentBits.MessageContent,
-        GatewayIntentBits.GuildMembers // Ensure this intent is included
+        GatewayIntentBits.GuildMembers,
+        GatewayIntentBits.GuildBans,
     ]
 });
 

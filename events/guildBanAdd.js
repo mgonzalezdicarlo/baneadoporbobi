@@ -1,0 +1,54 @@
+const fs = require('fs');
+const path = require('path');
+const { AuditLogEvent } = require('discord.js');
+
+const configPath = path.join(__dirname, '../channelConfig.json');
+
+module.exports = {
+    name: 'guildBanAdd',
+    async execute(ban) {
+        const { guild, user } = ban;
+        let config = {};
+
+        // Read and parse the config file if it exists
+        if (fs.existsSync(configPath)) {
+            config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
+        }
+
+        const channelId = config[guild.id];
+
+        console.log(`Configured channel ID: ${channelId}`); // Log the configured channel ID
+
+        if (!channelId) {
+            console.log('Notification channel not set.');
+            return;
+        }
+
+        const channel = guild.channels.cache.get(channelId);
+        console.log(`Found channel: ${channel ? channel.name : 'null'}`); // Log the channel name if found
+        console.log(`Channel type: ${channel ? channel.type : 'null'}`); // Log the channel type if found
+
+        if (!channel) {
+            console.log('Configured channel not found.');
+            return;
+        }
+
+        try {
+            const auditLogs = await guild.fetchAuditLogs({
+                type: AuditLogEvent.MemberBanAdd,
+                limit: 1,
+            });
+
+            const banLog = auditLogs.entries.first();
+            if (banLog && banLog.target.id === user.id) {
+                const { executor } = banLog;
+                channel.send(`${user.tag} was banned by ${executor.tag}`);
+            } else {
+                channel.send(`${user.tag} was banned from the server.`);
+            }
+            console.log('Ban notification sent.');
+        } catch (error) {
+            console.error('Error fetching audit logs:', error);
+        }
+    },
+};

@@ -1,42 +1,43 @@
 const fs = require('fs');
 const path = require('path');
-const { ChannelType } = require('discord.js');
-
+const { PermissionsBitField } = require('discord.js');
 const configPath = path.join(__dirname, '../channelConfig.json');
 
 module.exports = {
     name: 'setchannel',
-    description: 'Set the desired channel for notifications using channel ID',
-    execute(message, args) {
-        if (!message.member.permissions.has('MANAGE_GUILD')) {
-            return message.reply('You do not have permission to set the notification channel.');
+    async execute(message, args) {
+        // Check if the user has the proper permissions
+        if (!message.member.permissions.has(PermissionsBitField.Flags.ManageGuild)) {
+            return message.reply('You do not have permission to use this command.');
         }
 
         const channelId = args[0];
         const channel = message.guild.channels.cache.get(channelId);
 
-        console.log(`Received channel ID: ${channelId}`); // Log the received channel ID
+        console.log(`\nReceived channel ID: ${channelId}`); // Log the received channel ID
         console.log(`Found channel: ${channel ? channel.name : 'null'}`); // Log the channel name if found
         console.log(`Channel type: ${channel ? channel.type : 'null'}`); // Log the channel type if found
 
-        if (!channel || channel.type !== ChannelType.GuildText) {
-            return message.reply('Please provide a valid text channel ID.');
+
+        // Check if a channel is mentioned
+        if (!channel) {
+            return message.reply('Please mention a valid channel.');
         }
 
-        const guildId = message.guild.id;
+        // Read the existing config file or create a new one if it doesn't exist
         let config = {};
-
-        // Read and parse the config file if it exists
         if (fs.existsSync(configPath)) {
             config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
+        } else {
+            fs.writeFileSync(configPath, JSON.stringify(config, null, 2), 'utf8');
         }
 
-        // Update the configuration with the new channel ID
-        config[guildId] = channelId;
+        // Update the config with the new channel ID for the guild
+        config[message.guild.id] = channel.id;
+        fs.writeFileSync(configPath, JSON.stringify(config, null, 2), 'utf8');
+        message.reply(`Notification channel has been set to <#${channelId}>.`);
 
-        // Write the updated configuration back to the file
-        fs.writeFileSync(configPath, JSON.stringify(config, null, 2));
-
-        message.reply(`Notification channel set to <#${channelId}>`);
+        // Log the updated configuration for debugging
+        console.log('Updated configuration:', config);
     },
 };

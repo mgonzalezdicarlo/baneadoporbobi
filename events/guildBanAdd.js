@@ -7,6 +7,8 @@ const configPath = path.join(__dirname, '../channelConfig.json');
 module.exports = {
     name: 'guildBanAdd',
     async execute(ban) {
+        console.log('\n✔️ entramos en un member baneado xd')
+
         const { guild, user } = ban;
         let config = {};
 
@@ -43,6 +45,7 @@ module.exports = {
             if (banLog && banLog.target.id === user.id) {
                 const { executor, reason } = banLog;
                 const reasonText = reason ? `Reason: ${reason}` : 'No reason provided';
+                console.log(`${user.tag} was banned by ${executor.tag}. ${reasonText}`);
                 channel.send(`${user.tag} was banned by ${executor.tag}. ${reasonText}`);
             } else {
                 channel.send(`${user.tag} was banned from the server.`);

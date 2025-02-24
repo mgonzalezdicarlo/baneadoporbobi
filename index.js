@@ -1,5 +1,6 @@
 const fs = require('fs');
-const { Client, GatewayIntentBits } = require('discord.js');
+const path = require('path');
+const { Client, GatewayIntentBits, Collection } = require('discord.js');
 const { token, prefix } = require('./config.json');
 
 const client = new Client({
@@ -12,23 +13,39 @@ const client = new Client({
     ]
 });
 
-client.commands = new Map();
-const commandFiles = fs.readdirSync('./commands').filter(file => file.endsWith('.js'));
+client.commands = new Collection();
+const commandFiles = fs.readdirSync(path.join(__dirname, 'commands')).filter(file => file.endsWith('.js'));
 
 for (const file of commandFiles) {
-    const command = require(`./commands/${file}`);
-    client.commands.set(command.name, command);
-}
-
-const eventFiles = fs.readdirSync('./events').filter(file => file.endsWith('.js'));
-
-for (const file of eventFiles) {
-    const event = require(`./events/${file}`);
-    if (event.once) {
-        client.once(event.name, (...args) => event.execute(...args, client, prefix));
+    const command = require(path.join(__dirname, 'commands', file));
+    if (command && command.name) {
+        client.commands.set(command.name, command);
+        console.log(`Loaded command: ${command.name}`);
     } else {
-        client.on(event.name, (...args) => event.execute(...args, client, prefix));
+        console.warn(`Failed to load command file: ${file}`);
     }
 }
 
-client.login(token);
+const eventFiles = fs.readdirSync(path.join(__dirname, 'events')).filter(file => file.endsWith('.js'));
+
+for (const file of eventFiles) {
+    const event = require(path.join(__dirname, 'events', file));
+    if (event && event.name) {
+        if (event.once) {
+            client.once(event.name, (...args) => event.execute(...args, client, prefix));
+        } else {
+            client.on(event.name, (...args) => event.execute(...args, client, prefix));
+        }
+        console.log(`Loaded event: ${event.name}`);
+    } else {
+        console.warn(`Failed to load event file: ${file}`);
+    }
+}
+
+client.once('ready', () => {
+    console.log(`Logged in as ${client.user.tag}`);
+});
+
+client.login(token).catch(err => {
+    console.error('Failed to login:', err);
+});

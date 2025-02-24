@@ -7,6 +7,7 @@ const configPath = path.join(__dirname, '../channelConfig.json');
 module.exports = {
     name: 'guildMemberRemove',
     async execute(member) {
+        console.log('\n✔️ inicio de la ejecución del evento guildMemberRemove');
         const guild = member.guild;
         let config = {};
 
@@ -39,11 +40,16 @@ module.exports = {
         });
 
         const kickLog = auditLogs.entries.first();
+        console.log(auditLogs.entries.first());
         if (kickLog && kickLog.target.id === member.id) {
             const { executor } = kickLog;
+            console.log(`${member.user.tag} was kicked by ${executor.tag}`);
             channel.send(`${member.user.tag} was kicked by ${executor.tag}`);
         } else {
+            console.log(`${member.user.tag} has left the server.`);
             channel.send(`${member.user.tag} has left the server.`);
         }
+
+        console.log('\n✔️ fin de la ejecución del evento');
     },
 };

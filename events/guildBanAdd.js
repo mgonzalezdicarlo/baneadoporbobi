@@ -41,8 +41,9 @@ module.exports = {
 
             const banLog = auditLogs.entries.first();
             if (banLog && banLog.target.id === user.id) {
-                const { executor } = banLog;
-                channel.send(`${user.tag} was banned by ${executor.tag}`);
+                const { executor, reason } = banLog;
+                const reasonText = reason ? `Reason: ${reason}` : 'No reason provided';
+                channel.send(`${user.tag} was banned by ${executor.tag}. ${reasonText}`);
             } else {
                 channel.send(`${user.tag} was banned from the server.`);
             }

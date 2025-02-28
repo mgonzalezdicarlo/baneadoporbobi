@@ -7,7 +7,7 @@ const configPath = path.join(__dirname, '../channelConfig.json');
 module.exports = {
     name: 'guildBanAdd',
     async execute(ban) {
-        console.log('\n✔️ entramos en un member baneado xd')
+        console.log('\n✔️ inicio guildBanAdd');
 
         const { guild, user } = ban;
         let config = {};
@@ -42,7 +42,8 @@ module.exports = {
             });
 
             const banLog = auditLogs.entries.first();
-            if (banLog && banLog.target.id === user.id) {
+            //console.log('\nbanLog:', banLog, '\n');
+            if (banLog && banLog.target.id === user.id && ((Date.now() - banLog.createdTimestamp) < 3000)) {
                 const { executor, reason } = banLog;
                 const reasonText = reason ? `Reason: ${reason}` : 'No reason provided';
                 console.log(`${user.tag} was banned by ${executor.tag}. ${reasonText}`);
@@ -54,5 +55,7 @@ module.exports = {
         } catch (error) {
             console.error('Error fetching audit logs:', error);
         }
+
+        console.log('✔️ fin de guildBanAdd');
     },
 };

@@ -28,6 +28,7 @@ for (const file of commandFiles) {
 
 const eventFiles = fs.readdirSync(path.join(__dirname, 'events')).filter(file => file.endsWith('.js'));
 
+// Load all event files
 for (const file of eventFiles) {
     const event = require(path.join(__dirname, 'events', file));
     if (event && event.name) {
@@ -42,8 +43,9 @@ for (const file of eventFiles) {
     }
 }
 
+// Login to Discord with your app's token
 client.once('ready', () => {
-    console.log(`Logged in as ${client.user.tag}`);
+    console.log(`\n✅ Logged in as ${client.user.tag}`);
 });
 
 client.login(token).catch(err => {

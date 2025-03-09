@@ -35,6 +35,7 @@ module.exports = {
             return;
         }
 
+        // Fetch the most recent ban audit log entry
         try {
             const auditLogs = await guild.fetchAuditLogs({
                 type: AuditLogEvent.MemberBanAdd,

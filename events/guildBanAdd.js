@@ -9,7 +9,7 @@ module.exports = {
     async execute(ban) {
         console.log('\n✔️ inicio guildBanAdd');
 
-        const { guild, user } = ban;
+        const { guild, user: member } = ban;
         let config = {};
 
         // Read and parse the config file if it exists
@@ -43,13 +43,13 @@ module.exports = {
 
             const banLog = auditLogs.entries.first();
             //console.log('\nbanLog:', banLog, '\n');
-            if (banLog && banLog.target.id === user.id && ((Date.now() - banLog.createdTimestamp) < 3000)) {
+            if (banLog && banLog.target.id === member.id && ((Date.now() - banLog.createdTimestamp) < 3000)) {
                 const { executor, reason } = banLog;
                 const reasonText = reason ? `Reason: ${reason}` : 'No reason provided';
-                console.log(`${user.tag} was banned by ${executor.tag}. ${reasonText}`);
-                channel.send(`${user.tag} was banned by ${executor.tag}. ${reasonText}`);
+                console.log(`${member.tag} was banned by ${executor.tag}. ${reasonText}`);
+                channel.send(`<@${member.id}> was banned by <@${executor.id}>. ${reasonText}`);
             } else {
-                channel.send(`${user.tag} was banned from the server.`);
+                channel.send(`<@${member.id}> was banned from the server.`);
             }
             console.log('Ban notification sent.');
         } catch (error) {

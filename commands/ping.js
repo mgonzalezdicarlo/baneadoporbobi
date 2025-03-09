@@ -1,7 +1,9 @@
 module.exports = {
-    name: 'ping',
-    description: 'Ping!',
+    name: 'hola',
+    description: 'hola',
     execute(message, args) {
-        message.channel.send('Pong!');
+        const authorId = message.author.id;
+        message.channel.send(`hola <@${authorId}>, aquí estamos...`);
+        console.log(`hola enviado a ${authorId}`);
     },
 };

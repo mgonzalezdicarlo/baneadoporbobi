@@ -48,10 +48,31 @@ module.exports = {
                 const { executor, reason } = banLog;
                 const reasonText = reason ? `Reason: ${reason}` : 'No reason provided';
                 console.log(`${member.tag} was banned by ${executor.tag}. ${reasonText}`);
-                channel.send(`<@${member.id}> was banned by <@${executor.id}>. ${reasonText}`);
+
+                const embed = {
+                    color: 0xFF0030,
+                    title: 'Member Banned',
+                    description: `<@${member.id}> was banned by <@${executor.id}>.`,
+                    fields: [
+                        {
+                            name: 'Reason',
+                            value: reasonText,
+                        },
+                    ],
+                    timestamp: new Date(),
+                };
+                channel.send({ embeds: [embed] });
+
             } else {
-                channel.send(`<@${member.id}> was banned from the server.`);
+                const embed = {
+                    color: 0xFF0030,
+                    title: 'Member Banned',
+                    description: `<@${member.id}> was banned from the server.`,
+                    timestamp: new Date(),
+                };
+                channel.send({ embeds: [embed] });
             }
+
             console.log('Ban notification sent.');
         } catch (error) {
             console.error('Error fetching audit logs:', error);

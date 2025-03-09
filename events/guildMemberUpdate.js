@@ -50,7 +50,25 @@ module.exports = {
                     const reasonText = reason ? `Reason: ${reason}` : 'No reason provided';
                     const timeoutDuration = newMember.communicationDisabledUntil - new Date();
                     const durationText = `Duration: ${Math.round(timeoutDuration / 1000 / 60)} minutes`;
-                    await channel.send(`<@${newMember.id}> was timed out by <@${executor.id}>. ${reasonText}. ${durationText}`);
+
+                    const embed = {
+                        color: 0x5000FF,
+                        title: 'Member Timed Out',
+                        description: `<@${newMember.id}> was timed out by <@${executor.id}>.`,
+                        fields: [
+                            {
+                                name: 'Reason',
+                                value: reasonText,
+                            },
+                            {
+                                name: 'Duration',
+                                value: durationText,
+                            },
+                        ],
+                        timestamp: new Date(),
+                    };
+                    channel.send({ embeds: [embed] });
+
                     console.log(`${newMember.user.tag} was timed out by ${executor.tag}. ${reasonText}. ${durationText}`);
                 } else {
                     console.log('No relevant audit log entry found.'); // Log no relevant entry

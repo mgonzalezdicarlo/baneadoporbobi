@@ -6,8 +6,9 @@
   <component name="ChangeListManager">
     <list default="true" id="fb3e1966-dcf2-4442-8e59-7c4c1159f936" name="Changes" comment="no funciona el guilmemberremove">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/channelConfig.json" beforeDir="false" afterPath="$PROJECT_DIR$/channelConfig.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/events/guildBanAdd.js" beforeDir="false" afterPath="$PROJECT_DIR$/events/guildBanAdd.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/events/guildMemberRemove.js" beforeDir="false" afterPath="$PROJECT_DIR$/events/guildMemberRemove.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/events/guildMemberUpdate.js" beforeDir="false" afterPath="$PROJECT_DIR$/events/guildMemberUpdate.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -106,7 +107,7 @@
       <workItem from="1741458829076" duration="613000" />
       <workItem from="1741473191147" duration="4361000" />
       <workItem from="1741477982680" duration="2129000" />
-      <workItem from="1741530522341" duration="3909000" />
+      <workItem from="1741530522341" duration="4783000" />
     </task>
     <task id="LOCAL-00001" summary="new start">
       <option name="closed" value="true" />

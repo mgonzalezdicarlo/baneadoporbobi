@@ -46,20 +46,21 @@ module.exports = {
                 const { executor, reason } = kickLog;
                 const reasonText = reason ? `Reason: ${reason}` : 'No reason provided';
                 console.log(`${member.user.tag} was kicked by ${executor.tag}. ${reasonText}`);
-                channel.send(`<@${member.id}> was kicked by <@${executor.id}>. ${reasonText}`);
-            }
 
-            /*
-            else {
-                const { action } = kickLog;
-                console.log('kickLog.action:', action);
-                if(!(action === '20')) {
-                    console.log(`${member.user.tag} has left the server.`);
-                    channel.send(`<@${member.id}> has left the server.`);
-                }
-                else {console.log('entramos por error xd');}
+            const embed = {
+                    color: 0xFFDD00,
+                    title: 'Member Kicked',
+                    description: `<@${member.id}> was kicked by <@${executor.id}>.`,
+                    fields: [
+                        {
+                            name: 'Reason',
+                            value: reasonText,
+                        },
+                    ],
+                    timestamp: new Date(),
+                };
+                channel.send({ embeds: [embed] });
             }
-            */
 
         } catch (error) {
             console.error('Error fetching audit logs:', error);

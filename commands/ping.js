@@ -1,9 +1,7 @@
 module.exports = {
-    name: 'hola',
-    description: 'hola',
-    execute(message, args) {
-        const authorId = message.author.id;
-        message.channel.send(`hola <@${authorId}>, aquí estamos...`);
-        console.log(`hola enviado a ${authorId}`);
+    name: 'ping',
+    description: 'Replies with Pong!',
+    async execute(interaction) {
+        await interaction.reply('Pong!');
     },
 };

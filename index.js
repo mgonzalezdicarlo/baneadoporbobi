@@ -17,6 +17,8 @@ const client = new Client({
 client.commands = new Collection();
 const commandFiles = fs.readdirSync(path.join(__dirname, 'commands')).filter(file => file.endsWith('.js'));
 
+
+// Load all command files
 for (const file of commandFiles) {
     const command = require(path.join(__dirname, 'commands', file));
     if (command && command.name) {
@@ -43,6 +45,22 @@ for (const file of eventFiles) {
         console.warn(`Failed to load event file: ${file}`);
     }
 }
+
+// Listen for slash commands
+client.on('interactionCreate', async interaction => {
+    if (!interaction.isCommand()) return;
+
+    const command = client.commands.get(interaction.commandName);
+
+    if (!command) return;
+
+    try {
+        await command.execute(interaction);
+    } catch (error) {
+        console.error(error);
+        await interaction.reply({ content: 'There was an error while executing this command!', ephemeral: true });
+    }
+});
 
 // Login to Discord with your app's token
 client.once('ready', () => {

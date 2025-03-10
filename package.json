@@ -21,7 +21,8 @@
   "homepage": "https://github.com/magui-gdc/baneadoporbobi#readme",
   "dependencies": {
     "discord.js": "^14.18.0",
-    "dotenv": "^16.4.7"
+    "dotenv": "^16.4.7",
+    "sqlite3": "^5.1.7"
   },
   "devDependencies": {
     "eslint": "^9.21.0",

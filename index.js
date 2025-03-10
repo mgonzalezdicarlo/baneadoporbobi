@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const { Client, GatewayIntentBits, Collection } = require('discord.js');
 const { token, prefix } = require('./config.json');
+const { createTables, closeDatabase } = require('./utils/db.js');
 
 const client = new Client({
     intents: [
@@ -46,8 +47,15 @@ for (const file of eventFiles) {
 // Login to Discord with your app's token
 client.once('ready', () => {
     console.log(`\n✅ Logged in as ${client.user.tag}`);
+    createTables(); // Create tables when the bot starts
 });
 
 client.login(token).catch(err => {
     console.error('Failed to login:', err);
+});
+
+// Handle process termination to close the database connection gracefully
+process.on('SIGINT', () => {
+    closeDatabase();
+    process.exit();
 });

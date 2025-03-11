@@ -1,10 +1,13 @@
 const fs = require('fs');
 const path = require('path');
 const { PermissionsBitField } = require('discord.js');
+const {SlashCommandBuilder} = require("@discordjs/builders");
 const configPath = path.join(__dirname, '../channelConfig.json');
 
 module.exports = {
-    name: 'setchannel',
+    data: new SlashCommandBuilder()
+        .setName('setchannel')
+        .setDescription('Set the channel for notifications'),
     async execute(interaction) {
         // Check if the user has the proper permissions
         if (!interaction.member.permissions.has(PermissionsBitField.Flags.ManageGuild)) {

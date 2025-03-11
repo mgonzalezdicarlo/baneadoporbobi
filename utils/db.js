@@ -5,9 +5,9 @@ const path = require('path');
 const dbPath = path.join(__dirname, 'bot.db');
 const db = new sqlite3.Database(dbPath, (err) => {
     if (err) {
-        console.error('Error opening database:', err.message);
+        console.error('❌ Error opening database:', err.message);
     } else {
-        console.log('Connected to the SQLite database.');
+        console.log('✅ Connected to the SQLite database.');
     }
 });
 
@@ -40,6 +40,78 @@ function insertAction(user_id, action_type, executor_id) {
     });
 }
 
+// Get the top 3 most banned, kicked, or timeouted members
+function getTop3Members(callback) {
+    const sql = `
+        SELECT user_id,
+               SUM(CASE WHEN action_type = 'ban' THEN 1 ELSE 0 END) AS bans,
+               SUM(CASE WHEN action_type = 'kick' THEN 1 ELSE 0 END) AS kicks,
+               SUM(CASE WHEN action_type = 'timeout' THEN 1 ELSE 0 END) AS timeouts,
+               COUNT(*) as count
+        FROM actions
+        WHERE action_type IN ('ban', 'kick', 'timeout')
+        GROUP BY user_id
+        ORDER BY count DESC
+            LIMIT 3;
+    `;
+    db.all(sql, [], (err, rows) => {
+        if (err) {
+            console.error('\n❌ Error fetching top members:', err.message);
+            callback(err, null);
+        } else {
+            callback(null, rows);
+        }
+    });
+}
+
+// Get the top 3 users who have kicked, banned, or timed out others the most
+function getTop3ActionTakers(callback) {
+    const sql = `
+        SELECT executor_id,
+               SUM(CASE WHEN action_type = 'ban' THEN 1 ELSE 0 END) AS bans,
+               SUM(CASE WHEN action_type = 'kick' THEN 1 ELSE 0 END) AS kicks,
+               SUM(CASE WHEN action_type = 'timeout' THEN 1 ELSE 0 END) AS timeouts,
+               COUNT(*) as count
+        FROM actions
+        WHERE action_type IN ('ban', 'kick', 'timeout')
+        GROUP BY executor_id
+        ORDER BY count DESC
+        LIMIT 3;
+    `;
+    db.all(sql, [], (err, rows) => {
+        if (err) {
+            console.error('\n❌ Error fetching top action takers:', err.message);
+            callback(err, null);
+        } else {
+            const details = rows.map(row => {
+                return new Promise((resolve, reject) => {
+                    const mostAffectedSql = `
+                        SELECT user_id, COUNT(*) as count
+                        FROM actions
+                        WHERE executor_id = ? AND action_type IN ('ban', 'kick', 'timeout')
+                        GROUP BY user_id
+                        ORDER BY count DESC
+                        LIMIT 1;
+                    `;
+                    db.get(mostAffectedSql, [row.executor_id], (err, mostAffectedRow) => {
+                        if (err) {
+                            reject(err);
+                        } else {
+                            row.mostAffectedUser = mostAffectedRow ? mostAffectedRow.user_id : null;
+                            row.mostAffectedCount = mostAffectedRow ? mostAffectedRow.count : 0;
+                            resolve(row);
+                        }
+                    });
+                });
+            });
+
+            Promise.all(details)
+                .then(results => callback(null, results))
+                .catch(err => callback(err, null));
+        }
+    });
+}
+
 // Close the database connection (useful for cleanup)
 function closeDatabase() {
     db.close((err) => {
@@ -55,5 +127,7 @@ function closeDatabase() {
 module.exports = {
     createTables,
     insertAction,
+    getTop3Members,
+    getTop3ActionTakers,
     closeDatabase
 };

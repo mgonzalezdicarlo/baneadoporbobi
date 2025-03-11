@@ -6,11 +6,14 @@
   <component name="ChangeListManager">
     <list default="true" id="fb3e1966-dcf2-4442-8e59-7c4c1159f936" name="Changes" comment="no funciona el guilmemberremove">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/channelConfig.json" beforeDir="false" afterPath="$PROJECT_DIR$/channelConfig.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/commands/ping.js" beforeDir="false" afterPath="$PROJECT_DIR$/commands/ping.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/commands/setchannel.js" beforeDir="false" afterPath="$PROJECT_DIR$/commands/setchannel.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/config.json" beforeDir="false" afterPath="$PROJECT_DIR$/config.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/deployCommands.js" beforeDir="false" afterPath="$PROJECT_DIR$/deployCommands.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/index.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/utils/bot.db" beforeDir="false" afterPath="$PROJECT_DIR$/utils/bot.db" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/utils/db.js" beforeDir="false" afterPath="$PROJECT_DIR$/utils/db.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -39,13 +42,14 @@
     &quot;assignee&quot;: &quot;magui-gdc&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings">{
-  &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/magui-gdc/baneadoporbobi&quot;,
-    &quot;accountId&quot;: &quot;531c0083-2d8b-431a-95ea-25f2315805d0&quot;
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/magui-gdc/baneadoporbobi",
+    "accountId": "d25014e4-163c-4395-9927-12b5d93a9b38"
   }
-}</component>
+}]]></component>
   <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/commands/topThree.js" root0="SKIP_INSPECTION" />
     <setting file="file://$PROJECT_DIR$/events/guildBanAdd.js" root0="SKIP_INSPECTION" />
     <setting file="file://$PROJECT_DIR$/events/guildMemberRemove.js" root0="SKIP_INSPECTION" />
     <setting file="file://$PROJECT_DIR$/events/guildMemberUpdate.js" root0="SKIP_INSPECTION" />
@@ -72,7 +76,7 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "ToolWindow.GitHub Copilot Chat.ShowToolbar": "false",
-    "git-widget-placeholder": "slashCommands",
+    "git-widget-placeholder": "impleBD",
     "last_opened_file_path": "D:/REPOSITORIOS DE GIT/baneadoporbobi",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
@@ -162,6 +166,9 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="new start" />
     <MESSAGE value="no funciona el guilmemberremove" />
-    <option name="LAST_COMMIT_MESSAGE" value="no funciona el guilmemberremove" />
+    <MESSAGE value="agrego slashCommands integrados" />
+    <MESSAGE value="chau messageCreate.js" />
+    <MESSAGE value="hola deployCommands" />
+    <option name="LAST_COMMIT_MESSAGE" value="hola deployCommands" />
   </component>
 </project>

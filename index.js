@@ -21,11 +21,11 @@ const commandFiles = fs.readdirSync(path.join(__dirname, 'commands')).filter(fil
 // Load all command files
 for (const file of commandFiles) {
     const command = require(path.join(__dirname, 'commands', file));
-    if (command && command.name) {
-        client.commands.set(command.name, command);
-        console.log(`Loaded command: ${command.name}`);
+    if (command.data && command.execute) {
+        client.commands.set(command.data.name, command);
+        console.log(`✅ Loaded command: ${command.data.name}`);
     } else {
-        console.warn(`Failed to load command file: ${file}`);
+        console.warn(`❌ Failed to load command file: ${file}`);
     }
 }
 
@@ -40,9 +40,9 @@ for (const file of eventFiles) {
         } else {
             client.on(event.name, (...args) => event.execute(...args, client, prefix));
         }
-        console.log(`Loaded event: ${event.name}`);
+        console.log(`✅ Loaded event: ${event.name}`);
     } else {
-        console.warn(`Failed to load event file: ${file}`);
+        console.warn(`❌ Failed to load event file: ${file}`);
     }
 }
 
@@ -69,7 +69,7 @@ client.once('ready', () => {
 });
 
 client.login(token).catch(err => {
-    console.error('Failed to login:', err);
+    console.error('\n❌ Failed to login:', err);
 });
 
 // Handle process termination to close the database connection gracefully

@@ -49,7 +49,7 @@ module.exports = {
             }));
 
             const embed = new EmbedBuilder()
-                .setColor('#FF5733')
+                .setColor('#BBFF20')
                 .setTitle('Top 3 Action Takers')
                 .addFields(topActionTakers)
                 .setTimestamp();

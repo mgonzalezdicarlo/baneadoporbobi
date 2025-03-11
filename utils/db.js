@@ -112,6 +112,35 @@ function getTop3ActionTakers(callback) {
     });
 }
 
+// Get statistics for a specific user
+function getUserStatistics(userId, callback) {
+    const sql = `
+        WITH main_victim_cte AS (
+            SELECT user_id FROM actions WHERE executor_id = ? GROUP BY user_id ORDER BY COUNT(*) DESC LIMIT 1
+            )
+        SELECT
+            SUM(CASE WHEN action_type = 'ban' AND user_id = ? THEN 1 ELSE 0 END) AS bans_received,
+            SUM(CASE WHEN action_type = 'kick' AND user_id = ? THEN 1 ELSE 0 END) AS kicks_received,
+            SUM(CASE WHEN action_type = 'timeout' AND user_id = ? THEN 1 ELSE 0 END) AS timeouts_received,
+            SUM(CASE WHEN action_type = 'ban' AND executor_id = ? THEN 1 ELSE 0 END) AS bans_given,
+            SUM(CASE WHEN action_type = 'kick' AND executor_id = ? THEN 1 ELSE 0 END) AS kicks_given,
+            SUM(CASE WHEN action_type = 'timeout' AND executor_id = ? THEN 1 ELSE 0 END) AS timeouts_given,
+            (SELECT user_id FROM main_victim_cte) AS main_victim,
+            (SELECT COUNT(*) FROM actions WHERE executor_id = ? AND user_id = (SELECT user_id FROM main_victim_cte)) AS actions_against_main_victim
+        FROM actions
+        WHERE action_type IN ('ban', 'kick', 'timeout');
+    `;
+    db.get(sql, [userId, userId, userId, userId, userId, userId, userId, userId], (err, row) => {
+        if (err) {
+            console.error('\n❌ Error fetching user statistics:', err.message);
+            callback(err, null);
+        } else {
+            callback(null, row);
+        }
+    });
+}
+
+
 // Close the database connection (useful for cleanup)
 function closeDatabase() {
     db.close((err) => {
@@ -129,5 +158,6 @@ module.exports = {
     insertAction,
     getTop3Members,
     getTop3ActionTakers,
+    getUserStatistics,
     closeDatabase
 };

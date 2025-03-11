@@ -1,8 +1,8 @@
 const fs = require('fs');
 const path = require('path');
 const { AuditLogEvent } = require('discord.js');
-
-const configPath = path.join(__dirname, '../channelConfig.json');
+const { getConfig, getChannel } = require('../utils/customFunctions');
+const { insertAction } = require('../utils/db');
 
 module.exports = {
     name: 'guildMemberUpdate',
@@ -12,24 +12,14 @@ module.exports = {
         const guild = newMember.guild;
         let config = {};
 
-        // Read and parse the config file if it exists
-        if (fs.existsSync(configPath)) {
-            config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
-        }
-
-        const channelId = config[guild.id];
-
+        // Get the configured channel ID
+        const channelId = getConfig(guild.id);
         console.log(`Configured channel ID: ${channelId}`); // Log the configured channel ID
-
         if (!channelId) {
             console.log('Notification channel not set.');
             return;
         }
-
-        const channel = guild.channels.cache.get(channelId);
-        console.log(`Found channel: ${channel ? channel.name : 'null'}`); // Log the channel name if found
-        console.log(`Channel type: ${channel ? channel.type : 'null'}`); // Log the channel type if found
-
+        const channel = getChannel(guild, channelId);
         if (!channel) {
             console.log('Configured channel not found.');
             return;
@@ -50,6 +40,7 @@ module.exports = {
                     const reasonText = reason ? `Reason: ${reason}` : 'No reason provided';
                     const timeoutDuration = newMember.communicationDisabledUntil - new Date();
                     const durationText = `Duration: ${Math.round(timeoutDuration / 1000 / 60)} minutes`;
+                    console.log(`${newMember.user.tag} was timed out by ${executor.tag}. ${reasonText}. ${durationText}`);
 
                     const embed = {
                         color: 0x5000FF,
@@ -69,7 +60,8 @@ module.exports = {
                     };
                     channel.send({ embeds: [embed] });
 
-                    console.log(`${newMember.user.tag} was timed out by ${executor.tag}. ${reasonText}. ${durationText}`);
+                    insertAction(newMember.id, 'timeout', executor.id);
+
                 } else {
                     console.log('No relevant audit log entry found.'); // Log no relevant entry
                 }

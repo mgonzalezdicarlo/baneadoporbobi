@@ -1,9 +1,11 @@
+const {SlashCommandBuilder} = require("@discordjs/builders");
 module.exports = {
-    name: 'hola',
-    description: 'hola',
-    execute(message, args) {
-        const authorId = message.author.id;
-        message.channel.send(`hola <@${authorId}>, aquí estamos...`);
-        console.log(`hola enviado a ${authorId}`);
+    data: new SlashCommandBuilder()
+        .setName('ping')
+        .setDescription('hola digo pong'),
+    name: 'ping',
+    description: 'Replies with Pong!',
+    async execute(interaction) {
+        await interaction.reply('Pong!');
     },
 };

@@ -36,16 +36,16 @@ module.exports = {
 
             if (banLog && banLog.target.id === member.id /*&& ((Date.now() - banLog.createdTimestamp) < 3000)*/) {
                 const { executor, reason } = banLog;
-                const reasonText = reason ? `Reason: ${reason}` : 'No reason provided';
+                const reasonText = reason ? `${reason}` : 'No se especificó una razón.';
                 console.log(`${member.tag} was banned by ${executor.tag}. ${reasonText}`);
 
                 const embed = {
                     color: 0xFF0030,
-                    title: 'Member Banned',
-                    description: `<@${member.id}> was banned by <@${executor.id}>.`,
+                    title: 'Un miembro ha sido baneado 😵',
+                    description: `<@${member.id}> fue baneado por <@${executor.id}>.`,
                     fields: [
                         {
-                            name: 'Reason',
+                            name: 'Razón: ',
                             value: reasonText,
                         },
                     ],

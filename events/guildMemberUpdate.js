@@ -37,22 +37,22 @@ module.exports = {
                 const timeoutLog = auditLogs.entries.first();
                 if (timeoutLog && timeoutLog.target.id === newMember.id) {
                     const { executor, reason } = timeoutLog;
-                    const reasonText = reason ? `Reason: ${reason}` : 'No reason provided';
+                    const reasonText = reason ? `${reason}` : 'No se especificó una razón.';
                     const timeoutDuration = newMember.communicationDisabledUntil - new Date();
-                    const durationText = `Duration: ${Math.round(timeoutDuration / 1000 / 60)} minutes`;
+                    const durationText = `${Math.round(timeoutDuration / 1000 / 60)} minutos`;
                     console.log(`${newMember.user.tag} was timed out by ${executor.tag}. ${reasonText}. ${durationText}`);
 
                     const embed = {
                         color: 0x5000FF,
-                        title: 'Member Timed Out',
-                        description: `<@${newMember.id}> was timed out by <@${executor.id}>.`,
+                        title: 'Un miembro ha sido aislado temporalmente 😬',
+                        description: `<@${newMember.id}> fue aislado temporalmente por <@${executor.id}>.`,
                         fields: [
                             {
-                                name: 'Reason',
+                                name: 'Razón: ',
                                 value: reasonText,
                             },
                             {
-                                name: 'Duration',
+                                name: 'Duración: ',
                                 value: durationText,
                             },
                         ],

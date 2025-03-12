@@ -36,16 +36,16 @@ module.exports = {
 
             if ((kickLog && kickLog.target.id === member.id) /*&& ((Date.now() - kickLog.createdTimestamp) < 3000)*/) {
                 const { executor, reason } = kickLog;
-                const reasonText = reason ? `Reason: ${reason}` : 'No reason provided';
+                const reasonText = reason ? `${reason}` : 'No se especificó una razón.';
                 console.log(`${member.user.tag} was kicked by ${executor.tag}. ${reasonText}`);
 
                 const embed = {
                     color: 0xFFDD00,
-                    title: 'Member Kicked',
-                    description: `<@${member.id}> was kicked by <@${executor.id}>.`,
+                    title: 'Un miembro ha sido expulsado 😮',
+                    description: `<@${member.id}> fue expulsado por <@${executor.id}>.`,
                     fields: [
                         {
-                            name: 'Reason',
+                            name: ': ',
                             value: reasonText,
                         },
                     ],

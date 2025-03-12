@@ -7,11 +7,15 @@ const configPath = path.join(__dirname, '../channelConfig.json');
 module.exports = {
     data: new SlashCommandBuilder()
         .setName('setchannel')
-        .setDescription('Set the channel for notifications'),
+        .setDescription('Configurá el canal para las notificaciones.')
+        .addChannelOption(option =>
+            option.setName('channel')
+                .setDescription('Seleccioná el canal para las notificaciones.')
+                .setRequired(true)),
     async execute(interaction) {
         // Check if the user has the proper permissions
         if (!interaction.member.permissions.has(PermissionsBitField.Flags.ManageGuild)) {
-            return interaction.reply('You do not have permission to use this command.');
+            return interaction.reply('No tenés permisos para configurar este canal.');
         }
 
         const channel = interaction.options.getChannel('channel');
@@ -22,7 +26,7 @@ module.exports = {
 
         // Check if a channel is mentioned
         if (!channel) {
-            return interaction.reply('Please mention a valid channel.');
+            return interaction.reply('Por favor mencioná un canal válido.');
         }
 
         // Read the existing config file or create a new one if it doesn't exist
@@ -36,7 +40,13 @@ module.exports = {
         // Update the config with the new channel ID for the guild
         config[interaction.guild.id] = channel.id;
         fs.writeFileSync(configPath, JSON.stringify(config, null, 2), 'utf8');
-        interaction.reply(`Notification channel has been set to <#${channel.id}>.`);
+        const embed = {
+            color: 0xBBFF20,
+            title: 'Canal de notificaciones configurado 🫡',
+            description: `El canal de notificaciones ahora es <#${channel.id}>.`,
+            timestamp: new Date(),
+        };
+        interaction.reply({ embeds: [embed] });
 
         // Log the updated configuration for debugging
         console.log('Updated configuration:', config);

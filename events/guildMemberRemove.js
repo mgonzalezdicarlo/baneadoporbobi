@@ -1,13 +1,13 @@
 const fs = require('fs');
 const path = require('path');
 const { AuditLogEvent } = require('discord.js');
-const { getConfig, getChannel } = require('../utils/customFunctions');
+const { getConfig, getChannel, getTimestamp} = require('../utils/customFunctions');
 const { insertAction } = require('../utils/db');
 
 module.exports = {
     name: 'guildMemberRemove',
     async execute(member) {
-        console.log('\n✔️ inicio guildMemberRemove');
+        console.log(`\n ✔️ [${getTimestamp()}] inicio guildMemberRemove`);
 
         const guild = member.guild;
         let config = {};
@@ -45,7 +45,7 @@ module.exports = {
                     description: `<@${member.id}> fue expulsado por <@${executor.id}>.`,
                     fields: [
                         {
-                            name: ': ',
+                            name: 'Razón: ',
                             value: reasonText,
                         },
                     ],
@@ -60,6 +60,6 @@ module.exports = {
             console.error('Error fetching audit logs:', error);
         }
 
-        console.log('✔️ fin de guildMemberRemove');
+        //console.log('✔️ fin de guildMemberRemove');
     },
 };

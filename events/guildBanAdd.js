@@ -1,13 +1,13 @@
 const fs = require('fs');
 const path = require('path');
 const { AuditLogEvent } = require('discord.js');
-const { getConfig, getChannel } = require('../utils/customFunctions');
+const { getConfig, getChannel, getTimestamp } = require('../utils/customFunctions');
 const { insertAction } = require('../utils/db');
 
 module.exports = {
     name: 'guildBanAdd',
     async execute(ban) {
-        console.log('\n✔️ inicio guildBanAdd');
+        console.log(`\n ✔️ [${getTimestamp()}] inicio guildBanAdd`);
 
         const { guild, user: member } = ban;
         let config = {};
@@ -60,6 +60,6 @@ module.exports = {
             console.error('Error fetching audit logs:', error);
         }
 
-        console.log('✔️ fin de guildBanAdd');
+        //console.log('✔️ fin de guildBanAdd');
     },
 };

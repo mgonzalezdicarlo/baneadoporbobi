@@ -1,5 +1,6 @@
 const sqlite3 = require('sqlite3').verbose();
 const path = require('path');
+const { getTimestamp } = require('./customFunctions.js');
 
 // Create or open the database
 const dbPath = path.join(__dirname, 'bot.db');
@@ -7,23 +8,23 @@ const db = new sqlite3.Database(dbPath, (err) => {
     if (err) {
         console.error('❌ Error opening database:', err.message);
     } else {
-        console.log('✅ Connected to the SQLite database.');
+        console.log('Connected to the SQLite database.');
     }
 });
 
 // Create the actions table
 function createTables() {
     db.run(`CREATE TABLE IF NOT EXISTS actions (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    user_id TEXT NOT NULL,
-    action_type TEXT NOT NULL, -- 'ban', 'kick', 'timeout'
-    executor_id TEXT NOT NULL,
-    timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
-  )`, (err) => {
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id TEXT NOT NULL,
+        action_type TEXT NOT NULL, -- 'ban', 'kick', 'timeout'
+        executor_id TEXT NOT NULL,
+        timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
+        )`, (err) => {
         if (err) {
             console.error('\n❌ Error creating table:', err.message);
         } else {
-            console.log('\n✅ Table created or already exists.');
+            console.log(`\n✅ [${getTimestamp()}] Database ready.`);
         }
     });
 }
@@ -76,7 +77,7 @@ function getTop3ActionTakers(callback) {
         WHERE action_type IN ('ban', 'kick', 'timeout')
         GROUP BY executor_id
         ORDER BY count DESC
-        LIMIT 3;
+            LIMIT 3;
     `;
     db.all(sql, [], (err, rows) => {
         if (err) {
@@ -91,7 +92,7 @@ function getTop3ActionTakers(callback) {
                         WHERE executor_id = ? AND action_type IN ('ban', 'kick', 'timeout')
                         GROUP BY user_id
                         ORDER BY count DESC
-                        LIMIT 1;
+                            LIMIT 1;
                     `;
                     db.get(mostAffectedSql, [row.executor_id], (err, mostAffectedRow) => {
                         if (err) {

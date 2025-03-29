@@ -1,8 +1,9 @@
 const fs = require('fs');
 const path = require('path');
-const { Client, GatewayIntentBits, Collection } = require('discord.js');
+const { Client, GatewayIntentBits, Collection, Partials } = require('discord.js');
 const { token, prefix } = require('./config.json');
 const { createTables, closeDatabase } = require('./utils/db.js');
+const { getTimestamp } = require('./utils/customFunctions.js');
 
 const client = new Client({
     intents: [
@@ -11,7 +12,8 @@ const client = new Client({
         GatewayIntentBits.MessageContent,
         GatewayIntentBits.GuildMembers,
         GatewayIntentBits.GuildBans,
-    ]
+    ],
+    partials: [Partials.GuildMember]
 });
 
 client.commands = new Collection();
@@ -23,7 +25,7 @@ for (const file of commandFiles) {
     const command = require(path.join(__dirname, 'commands', file));
     if (command.data && command.execute) {
         client.commands.set(command.data.name, command);
-        console.log(`✅ Loaded command: ${command.data.name}`);
+        console.log(`Loaded command: ${command.data.name}`);
     } else {
         console.warn(`❌ Failed to load command file: ${file}`);
     }
@@ -40,7 +42,7 @@ for (const file of eventFiles) {
         } else {
             client.on(event.name, (...args) => event.execute(...args, client, prefix));
         }
-        console.log(`✅ Loaded event: ${event.name}`);
+        console.log(`Loaded event: ${event.name}`);
     } else {
         console.warn(`❌ Failed to load event file: ${file}`);
     }
@@ -64,7 +66,7 @@ client.on('interactionCreate', async interaction => {
 
 // Login to Discord with your app's token
 client.once('ready', () => {
-    console.log(`\n✅ Logged in as ${client.user.tag}`);
+    console.log(`\n✅ [${getTimestamp()}] Logged in as ${client.user.tag}`);
     createTables(); // Create tables when the bot starts
 });
 

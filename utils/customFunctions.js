@@ -23,7 +23,24 @@ function getChannel(guild, channelId) {
     return channel;
 }
 
+function getTimestamp() {
+    const date = new Date().toLocaleDateString('es-AR', {
+        timeZone: 'America/Argentina/Buenos_Aires'
+    });
+
+    const time = new Date().toLocaleTimeString('es-AR', {
+        timeZone: 'America/Argentina/Buenos_Aires',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+    });
+
+    return `${date} ${time}`;
+}
+
 module.exports = {
     getConfig,
     getChannel,
+    getTimestamp,
 };

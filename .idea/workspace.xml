@@ -6,15 +6,14 @@
   <component name="ChangeListManager">
     <list default="true" id="fb3e1966-dcf2-4442-8e59-7c4c1159f936" name="Changes" comment="hola deployCommands">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/commands/ping.js" beforeDir="false" afterPath="$PROJECT_DIR$/commands/ping.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/commands/setchannel.js" beforeDir="false" afterPath="$PROJECT_DIR$/commands/setchannel.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/commands/top3ActionGivers.js" beforeDir="false" afterPath="$PROJECT_DIR$/commands/top3ActionGivers.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/commands/top3ActionTakers.js" beforeDir="false" afterPath="$PROJECT_DIR$/commands/top3ActionTakers.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/commands/userStats.js" beforeDir="false" afterPath="$PROJECT_DIR$/commands/userStats.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/events/guildBanAdd.js" beforeDir="false" afterPath="$PROJECT_DIR$/events/guildBanAdd.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/events/guildMemberRemove.js" beforeDir="false" afterPath="$PROJECT_DIR$/events/guildMemberRemove.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/events/guildMemberUpdate.js" beforeDir="false" afterPath="$PROJECT_DIR$/events/guildMemberUpdate.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/utils/bot.db" beforeDir="false" afterPath="$PROJECT_DIR$/utils/bot.db" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/index.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/utils/customFunctions.js" beforeDir="false" afterPath="$PROJECT_DIR$/utils/customFunctions.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/utils/db.js" beforeDir="false" afterPath="$PROJECT_DIR$/utils/db.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -74,28 +73,29 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "ToolWindow.GitHub Copilot Chat.ShowToolbar": "false",
-    "git-widget-placeholder": "estetic",
-    "last_opened_file_path": "D:/REPOSITORIOS DE GIT/baneadoporbobi",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "preferences.pluginManager",
-    "ts.external.directory.path": "C:\\Program Files\\JetBrains\\WebStorm 2024.3.4\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;ToolWindow.GitHub Copilot Chat.ShowToolbar&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;v1.1&quot;,
+    &quot;last_opened_file_path&quot;: &quot;D:/REPOSITORIOS DE GIT/baneadoporbobi&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_interpreter_path&quot;: &quot;C:/Users/Maguita/AppData/Roaming/JetBrains/WebStorm2024.3/node/versions/22.14.0/node&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;C:\\Program Files\\JetBrains\\WebStorm 2024.3.4\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   },
-  "keyToStringList": {
-    "DatabaseDriversLRU": [
-      "sqlite"
+  &quot;keyToStringList&quot;: {
+    &quot;DatabaseDriversLRU&quot;: [
+      &quot;sqlite&quot;
     ]
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="D:\REPOSITORIOS DE GIT\baneadoporbobi\utils" />
@@ -104,7 +104,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-js-predefined-d6986cc7102b-1632447f56bf-JavaScript-WS-243.25659.40" />
+        <option value="bundled-js-predefined-d6986cc7102b-1632447f56bf-JavaScript-WS-243.26053.12" />
       </set>
     </attachedChunks>
   </component>
@@ -133,6 +133,8 @@
       <workItem from="1741564633613" duration="5347000" />
       <workItem from="1741641206355" duration="2879000" />
       <workItem from="1741702532811" duration="17223000" />
+      <workItem from="1743202348804" duration="3201000" />
+      <workItem from="1743276188563" duration="2370000" />
     </task>
     <task id="LOCAL-00001" summary="new start">
       <option name="closed" value="true" />

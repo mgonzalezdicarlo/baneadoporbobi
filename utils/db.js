@@ -141,6 +141,24 @@ function getUserStatistics(userId, callback) {
     });
 }
 
+//Get last 15 actions given an user
+function getLast15Actions(userId, callback) {
+    const sql = `
+        SELECT user_id, action_type, timestamp
+        FROM actions
+        WHERE executor_id = ?
+        ORDER BY timestamp DESC
+            LIMIT 15;
+    `;
+    db.all(sql, [userId], (err, rows) => {
+        if (err) {
+            console.error('\n❌ Error fetching last 15 actions:', err.message);
+            callback(err, null);
+        } else {
+            callback(null, rows);
+        }
+    });
+}
 
 // Close the database connection (useful for cleanup)
 function closeDatabase() {
@@ -160,5 +178,6 @@ module.exports = {
     getTop3Members,
     getTop3ActionTakers,
     getUserStatistics,
+    getLast15Actions,
     closeDatabase
 };

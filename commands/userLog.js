@@ -47,7 +47,7 @@ module.exports = {
 
             const embed = new EmbedBuilder()
                 .setColor('#0099ff')
-                .setTitle(`Las ultimas 15 mogolicadas de _**${user.tag}**_`)
+                .setTitle(`Las últimas 15 mogolicadas de _**${user.tag}**_`)
                 .setDescription(logMessages.join('\n'))
                 .setTimestamp();
 

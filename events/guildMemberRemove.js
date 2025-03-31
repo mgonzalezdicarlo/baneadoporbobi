@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const { AuditLogEvent } = require('discord.js');
+const { AuditLogEvent, EmbedBuilder } = require('discord.js');
 const { getConfig, getChannel, getTimestamp} = require('../utils/customFunctions');
 const { insertAction } = require('../utils/db');
 

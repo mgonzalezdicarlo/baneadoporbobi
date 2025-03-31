@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const { AuditLogEvent } = require('discord.js');
+const { AuditLogEvent,  EmbedBuilder } = require('discord.js');
 const { getConfig, getChannel, getTimestamp } = require('../utils/customFunctions');
 const { insertAction } = require('../utils/db');
 
@@ -75,6 +75,61 @@ module.exports = {
             }
         } else {
             console.log('No timeout detected or already timed out.'); // Log no timeout
+        }
+
+
+        //Nickname Changes
+        if (oldMember.nickname !== newMember.nickname) {
+            console.log('Nickname change detected.'); // Log nickname change detection
+            let message;
+
+            if (oldMember.nickname === null && newMember.nickname !== null) {
+                // If there was no old nickname, it means a new nickname was set
+                message = `De ahora en más, ${newMember.user.tag} quiere que le llamemos por su nuevo apodo... "_${newMember.nickname}_"`;
+                const embed = new EmbedBuilder()
+                    .setColor('#0099ff')
+                    .setTitle('Un miembro ha cambiado su identidad 🏳️‍⚧️⚧️')
+                    .setDescription(message)
+                    .setTimestamp();
+                channel.send({ embeds: [embed] });
+
+            } else if (!!oldMember.nickname && !newMember.nickname) {
+                // If the new nickname is null, it means the nickname was removed
+                message = `Parece que ${newMember.user.tag} se ha despojado de su apodo... "_${oldMember.nickname}_"`;
+                const embed = new EmbedBuilder()
+                    .setColor('#0099ff')
+                    .setTitle('Un miembro ha recuperado su identidad original 🔄👍')
+                    .setDescription(message)
+                    .setTimestamp();
+                channel.send({ embeds: [embed] });
+
+            } else if (oldMember.nickname !== newMember.nickname) {
+                // If the nickname was changed by someone else
+                const auditLogs = await newMember.guild.fetchAuditLogs({
+                    type: '24',
+                    limit: 1
+                });
+                const logEntry = auditLogs.entries.first();
+                const { executor, target } = logEntry;
+
+                if (target.id === newMember.id) {
+                    message = `${executor.tag} ha apodado a ${newMember.user.tag} de ${oldMember.nickname} a ${newMember.nickname}`;
+                } else {
+                    message = `El usuario ${newMember.user.tag} se cambió de identidad a ${newMember.nickname}`;
+                }
+            }
+
+            /*
+            if (message) {
+                const embed = new EmbedBuilder()
+                    .setColor('#0099ff')
+                    .setTitle('Un miembro ha cambiado su identidad 🏳️‍⚧️⚧️')
+                    .setDescription(message)
+                    .setTimestamp();
+
+                channel.send({ embeds: [embed], allowedMentions: { parse: ['users'] } });
+            }
+            */
         }
 
         //console.log('✔️ fin de guildMemberUpdate');

@@ -39,8 +39,19 @@ function getTimestamp() {
     return `${date} ${time}`;
 }
 
+function formatDuration(ms) {
+    const minutes = Math.round(ms / 1000 / 60);
+    const hours = Math.round(ms / 1000 / 60 / 60);
+    const days = Math.round(ms / 1000 / 60 / 60 / 24);
+
+    if (minutes < 60) return `${minutes} ${minutes === 1 ? 'minuto' : 'minutos'}`;
+    if (hours < 24) return `${hours} ${hours === 1 ? 'hora' : 'horas'}`;
+    return `${days} ${days === 1 ? 'día' : 'días'}`;
+}
+
 module.exports = {
     getConfig,
     getChannel,
     getTimestamp,
+    formatDuration,
 };

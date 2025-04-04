@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const { AuditLogEvent, EmbedBuilder } = require('discord.js');
-const { getConfig, getChannel, getTimestamp} = require('../utils/customFunctions');
+const { getConfig, getChannel, getTimestamp, sendPrivateMessage} = require('../utils/customFunctions');
 const { insertAction } = require('../utils/db');
 
 module.exports = {
@@ -38,7 +38,7 @@ module.exports = {
                 console.log(`${member.user.tag} was kicked by ${executor.tag}. ${reasonText}`);
 
                 const embed = {
-                    color: "#FFDD00",
+                    color: 0xFFDD00,
                     title: 'Un miembro ha sido expulsado 😮',
                     description: `<@${member.id}> fue expulsado por <@${executor.id}>.`,
                     fields: [

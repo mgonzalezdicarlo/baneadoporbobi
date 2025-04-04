@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const { AuditLogEvent, EmbedBuilder } = require('discord.js');
-const { getConfig, getChannel, getTimestamp } = require('../utils/customFunctions');
+const { getConfig, getChannel, getTimestamp, sendPrivateMessage} = require('../utils/customFunctions');
 const { insertAction } = require('../utils/db');
 
 module.exports = {
@@ -38,7 +38,7 @@ module.exports = {
                 console.log(`${member.tag} was banned by ${executor.tag}. ${reasonText}`);
 
                 const embed = {
-                    color: "#FF0030",
+                    color: 0xFF0030,
                     title: 'Un miembro ha sido baneado 😵',
                     description: `<@${member.id}> fue baneado por <@${executor.id}>.`,
                     fields: [

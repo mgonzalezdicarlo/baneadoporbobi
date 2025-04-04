@@ -10,11 +10,9 @@ module.exports = {
         console.log(`\n ✔️ [${getTimestamp()}] inicio guildBanAdd`);
 
         const { guild, user: member } = ban;
-        let config = {};
 
-        // Get the configured channel ID
         const channelId = getConfig(guild.id);
-        console.log(`Configured channel ID: ${channelId}`); // Log the configured channel ID
+        //console.log(`Configured channel ID: ${channelId}`); // Log the configured channel ID
         if (!channelId) {
             console.log('Notification channel not set.');
             return;
@@ -40,7 +38,7 @@ module.exports = {
                 console.log(`${member.tag} was banned by ${executor.tag}. ${reasonText}`);
 
                 const embed = {
-                    color: 0xFF0030,
+                    color: "#FF0030",
                     title: 'Un miembro ha sido baneado 😵',
                     description: `<@${member.id}> fue baneado por <@${executor.id}>.`,
                     fields: [

@@ -10,11 +10,9 @@ module.exports = {
         console.log(`\n ✔️ [${getTimestamp()}] inicio guildMemberRemove`);
 
         const guild = member.guild;
-        let config = {};
 
-        // Get the configured channel ID
         const channelId = getConfig(guild.id);
-        console.log(`Configured channel ID: ${channelId}`); // Log the configured channel ID
+        //console.log(`Configured channel ID: ${channelId}`); // Log the configured channel ID
         if (!channelId) {
             console.log('Notification channel not set.');
             return;
@@ -40,7 +38,7 @@ module.exports = {
                 console.log(`${member.user.tag} was kicked by ${executor.tag}. ${reasonText}`);
 
                 const embed = {
-                    color: 0xFFDD00,
+                    color: "#FFDD00",
                     title: 'Un miembro ha sido expulsado 😮',
                     description: `<@${member.id}> fue expulsado por <@${executor.id}>.`,
                     fields: [

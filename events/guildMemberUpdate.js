@@ -14,12 +14,12 @@ module.exports = {
         const channelId = getConfig(guild.id);
         //console.log(`Configured channel ID: ${channelId}`); // Log the configured channel ID
         if (!channelId) {
-            //console.log('Notification channel not set.');
+            console.log('Notification channel not set.');
             return;
         }
         const channel = getChannel(guild, channelId);
         if (!channel) {
-            //console.log('Configured channel not found.');
+            console.log('Configured channel not found.');
             return;
         }
 
@@ -52,7 +52,7 @@ module.exports = {
                     console.log(`${newMember.user.tag} was timed out by ${executor.tag}. ${reasonText}. ${durationText}`);
 
                     const embed = {
-                        color: 0x5000FF,
+                        color: "#5000FF",
                         title: 'Un miembro ha sido aislado temporalmente 😬',
                         description: `<@${newMember.id}> fue aislado temporalmente por <@${executor.id}>.`,
                         fields: [

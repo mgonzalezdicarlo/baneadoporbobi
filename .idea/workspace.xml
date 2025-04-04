@@ -6,11 +6,7 @@
   <component name="ChangeListManager">
     <list default="true" id="fb3e1966-dcf2-4442-8e59-7c4c1159f936" name="Changes" comment="hola deployCommands">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/channelConfig.json" beforeDir="false" afterPath="$PROJECT_DIR$/channelConfig.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/commands/userLog.js" beforeDir="false" afterPath="$PROJECT_DIR$/commands/userLog.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/events/guildMemberUpdate.js" beforeDir="false" afterPath="$PROJECT_DIR$/events/guildMemberUpdate.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/utils/bot.db" beforeDir="false" afterPath="$PROJECT_DIR$/utils/bot.db" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/utils/customFunctions.js" beforeDir="false" afterPath="$PROJECT_DIR$/utils/customFunctions.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -140,7 +136,10 @@
       <workItem from="1743385850826" duration="952000" />
       <workItem from="1743444069324" duration="4110000" />
       <workItem from="1743519948582" duration="3479000" />
-      <workItem from="1743605715475" duration="10531000" />
+      <workItem from="1743605715475" duration="10684000" />
+      <workItem from="1743644695739" duration="5331000" />
+      <workItem from="1743713874911" duration="43000" />
+      <workItem from="1743771084338" duration="2173000" />
     </task>
     <task id="LOCAL-00001" summary="new start">
       <option name="closed" value="true" />

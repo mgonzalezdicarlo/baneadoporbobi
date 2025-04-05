@@ -6,8 +6,7 @@
   <component name="ChangeListManager">
     <list default="true" id="fb3e1966-dcf2-4442-8e59-7c4c1159f936" name="Changes" comment="hola deployCommands">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/events/guildBanAdd.js" beforeDir="false" afterPath="$PROJECT_DIR$/events/guildBanAdd.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/events/guildMemberRemove.js" beforeDir="false" afterPath="$PROJECT_DIR$/events/guildMemberRemove.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/index.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/utils/bot.db" beforeDir="false" afterPath="$PROJECT_DIR$/utils/bot.db" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/utils/customFunctions.js" beforeDir="false" afterPath="$PROJECT_DIR$/utils/customFunctions.js" afterDir="false" />
     </list>
@@ -52,6 +51,7 @@
     <setting file="file://$PROJECT_DIR$/events/guildBanAdd.js" root0="SKIP_INSPECTION" />
     <setting file="file://$PROJECT_DIR$/events/guildMemberRemove.js" root0="SKIP_INSPECTION" />
     <setting file="file://$PROJECT_DIR$/events/guildMemberUpdate.js" root0="SKIP_INSPECTION" />
+    <setting file="file://$PROJECT_DIR$/events/messageDelete.js" root0="SKIP_INSPECTION" />
     <setting file="file://$PROJECT_DIR$/index.js" root0="SKIP_INSPECTION" />
     <setting file="file://$PROJECT_DIR$/utils/customFunctions.js" root0="SKIP_INSPECTION" />
     <setting file="file://$PROJECT_DIR$/utils/db.js" root0="SKIP_INSPECTION" />
@@ -143,7 +143,12 @@
       <workItem from="1743605715475" duration="10684000" />
       <workItem from="1743644695739" duration="5331000" />
       <workItem from="1743713874911" duration="43000" />
-      <workItem from="1743771084338" duration="4418000" />
+      <workItem from="1743771084338" duration="5582000" />
+      <workItem from="1743786990234" duration="4273000" />
+      <workItem from="1743793034530" duration="1003000" />
+      <workItem from="1743813753896" duration="1920000" />
+      <workItem from="1743815787189" duration="1417000" />
+      <workItem from="1743869301868" duration="4036000" />
     </task>
     <task id="LOCAL-00001" summary="new start">
       <option name="closed" value="true" />

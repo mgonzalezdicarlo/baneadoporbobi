@@ -1,5 +1,4 @@
-// Get the configured channel ID
-
+const client = require('../index.js');
 const fs = require('fs');
 const path = require('path');
 
@@ -19,7 +18,6 @@ function getChannel(guild, channelId) {
     const channel = guild.channels.cache.get(channelId);
     //console.log(`Found channel: ${channel ? channel.name : 'null'}`); // Log the channel name if found
     //console.log(`Channel type: ${channel ? channel.type : 'null'}`); // Log the channel type if found
-
     return channel;
 }
 

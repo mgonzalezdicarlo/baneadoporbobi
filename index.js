@@ -13,7 +13,12 @@ const client = new Client({
         GatewayIntentBits.GuildMembers,
         GatewayIntentBits.GuildBans,
     ],
-    partials: [Partials.GuildMember]
+    partials: [
+        Partials.Message,
+        Partials.Channel,
+        Partials.GuildMember,
+        Partials.Reaction,
+    ],
 });
 
 client.commands = new Collection();

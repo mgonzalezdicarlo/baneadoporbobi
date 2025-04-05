@@ -8,6 +8,7 @@
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/commands/userLog.js" beforeDir="false" afterPath="$PROJECT_DIR$/commands/userLog.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/commands/userStats.js" beforeDir="false" afterPath="$PROJECT_DIR$/commands/userStats.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/events/messageDelete.js" beforeDir="false" afterPath="$PROJECT_DIR$/events/messageDelete.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -147,7 +148,7 @@
       <workItem from="1743793034530" duration="1003000" />
       <workItem from="1743813753896" duration="1920000" />
       <workItem from="1743815787189" duration="1417000" />
-      <workItem from="1743869301868" duration="4247000" />
+      <workItem from="1743869301868" duration="4684000" />
     </task>
     <task id="LOCAL-00001" summary="new start">
       <option name="closed" value="true" />

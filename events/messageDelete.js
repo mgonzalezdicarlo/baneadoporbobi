@@ -64,7 +64,7 @@ module.exports = {
                         channel.send({embeds: [embed]});
                     }
 
-                    insertAction(message.author.id, 'msgDelete', executor.id);
+                    //insertAction(message.author.id, 'msgDelete', executor.id);
                 }
 
                 if (message.author.id !== executor.id) {
@@ -90,7 +90,7 @@ module.exports = {
                         channel.send({embeds: [embed]});
                     }
 
-                    insertAction(message.author.id, 'msgDelete', executor.id);
+                    //insertAction(message.author.id, 'msgDelete', executor.id);
                 }
             }
 

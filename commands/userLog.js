@@ -34,7 +34,8 @@ module.exports = {
                 const actionTranslations = {
                     ban: 'fue baneado',
                     kick: 'fue expulsado',
-                    timeout: 'fue aislado temporalmente'
+                    timeout: 'fue aislado temporalmente',
+                    msgDelete: 'borró un mensaje',
                 };
 
                 const logMessages = await Promise.all(
@@ -52,7 +53,6 @@ module.exports = {
 
                 const embed = new EmbedBuilder()
                     .setColor('#0099ff')
-                    .setAuthor({ name: user.username, iconURL: user.displayAvatarURL() })
                     .setTitle(`Las últimas 15 acciones de _**${user.tag}**_`)
                     .setDescription(logMessages.join('\n'))
                     .setTimestamp();

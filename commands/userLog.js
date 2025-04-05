@@ -52,6 +52,7 @@ module.exports = {
 
                 const embed = new EmbedBuilder()
                     .setColor('#0099ff')
+                    .setAuthor({ name: user.username, iconURL: user.displayAvatarURL() })
                     .setTitle(`Las últimas 15 acciones de _**${user.tag}**_`)
                     .setDescription(logMessages.join('\n'))
                     .setTimestamp();

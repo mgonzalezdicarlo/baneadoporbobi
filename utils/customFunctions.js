@@ -1,5 +1,4 @@
-// Get the configured channel ID
-
+const client = require('../index.js');
 const fs = require('fs');
 const path = require('path');
 
@@ -17,9 +16,8 @@ function getConfig(guildId) {
 
 function getChannel(guild, channelId) {
     const channel = guild.channels.cache.get(channelId);
-    console.log(`Found channel: ${channel ? channel.name : 'null'}`); // Log the channel name if found
-    console.log(`Channel type: ${channel ? channel.type : 'null'}`); // Log the channel type if found
-
+    //console.log(`Found channel: ${channel ? channel.name : 'null'}`); // Log the channel name if found
+    //console.log(`Channel type: ${channel ? channel.type : 'null'}`); // Log the channel type if found
     return channel;
 }
 
@@ -39,8 +37,19 @@ function getTimestamp() {
     return `${date} ${time}`;
 }
 
+function formatDuration(ms) {
+    const minutes = Math.round(ms / 1000 / 60);
+    const hours = Math.round(ms / 1000 / 60 / 60);
+    const days = Math.round(ms / 1000 / 60 / 60 / 24);
+
+    if (minutes < 60) return `${minutes} ${minutes === 1 ? 'minuto' : 'minutos'}`;
+    if (hours < 24) return `${hours} ${hours === 1 ? 'hora' : 'horas'}`;
+    return `${days} ${days === 1 ? 'día' : 'días'}`;
+}
+
 module.exports = {
     getConfig,
     getChannel,
     getTimestamp,
+    formatDuration,
 };

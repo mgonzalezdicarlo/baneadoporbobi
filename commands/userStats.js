@@ -56,6 +56,7 @@ module.exports = {
 
             const embed = new EmbedBuilder()
                 .setColor(color)
+                .setAuthor({ name: user.username, iconURL: user.displayAvatarURL() })
                 .setTitle(`Estadísticas para _${user.tag}_`)
                 .setThumbnail(user.displayAvatarURL({ dynamic: true }))
                 .addFields(

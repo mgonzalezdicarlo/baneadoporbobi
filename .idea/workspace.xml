@@ -6,14 +6,8 @@
   <component name="ChangeListManager">
     <list default="true" id="fb3e1966-dcf2-4442-8e59-7c4c1159f936" name="Changes" comment="hola deployCommands">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/commands/userLog.js" beforeDir="false" afterPath="$PROJECT_DIR$/commands/userLog.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/commands/userStats.js" beforeDir="false" afterPath="$PROJECT_DIR$/commands/userStats.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/events/guildBanAdd.js" beforeDir="false" afterPath="$PROJECT_DIR$/events/guildBanAdd.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/events/guildMemberRemove.js" beforeDir="false" afterPath="$PROJECT_DIR$/events/guildMemberRemove.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/events/guildMemberUpdate.js" beforeDir="false" afterPath="$PROJECT_DIR$/events/guildMemberUpdate.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/index.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/utils/customFunctions.js" beforeDir="false" afterPath="$PROJECT_DIR$/utils/customFunctions.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/utils/db.js" beforeDir="false" afterPath="$PROJECT_DIR$/utils/db.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -31,7 +25,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="impleBD" />
+        <entry key="$PROJECT_DIR$" value="v1.1" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -51,11 +45,14 @@
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$PROJECT_DIR$/commands/top3ActionGivers.js" root0="SKIP_INSPECTION" />
     <setting file="file://$PROJECT_DIR$/commands/top3ActionTakers.js" root0="SKIP_INSPECTION" />
+    <setting file="file://$PROJECT_DIR$/commands/userLog.js" root0="SKIP_INSPECTION" />
     <setting file="file://$PROJECT_DIR$/commands/userStats.js" root0="SKIP_INSPECTION" />
     <setting file="file://$PROJECT_DIR$/events/guildBanAdd.js" root0="SKIP_INSPECTION" />
     <setting file="file://$PROJECT_DIR$/events/guildMemberRemove.js" root0="SKIP_INSPECTION" />
     <setting file="file://$PROJECT_DIR$/events/guildMemberUpdate.js" root0="SKIP_INSPECTION" />
+    <setting file="file://$PROJECT_DIR$/events/messageDelete.js" root0="SKIP_INSPECTION" />
     <setting file="file://$PROJECT_DIR$/index.js" root0="SKIP_INSPECTION" />
+    <setting file="file://$PROJECT_DIR$/utils/customFunctions.js" root0="SKIP_INSPECTION" />
     <setting file="file://$PROJECT_DIR$/utils/db.js" root0="SKIP_INSPECTION" />
   </component>
   <component name="ProblemsViewState">
@@ -78,8 +75,8 @@
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;ToolWindow.GitHub Copilot Chat.ShowToolbar&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;v1.1&quot;,
-    &quot;last_opened_file_path&quot;: &quot;D:/REPOSITORIOS DE GIT/baneadoporbobi&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;2.0&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Repos de Git/baneadoporbobi/utils&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
@@ -87,7 +84,7 @@
     &quot;nodejs_interpreter_path&quot;: &quot;C:/Users/Maguita/AppData/Roaming/JetBrains/WebStorm2024.3/node/versions/22.14.0/node&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
     &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
-    &quot;ts.external.directory.path&quot;: &quot;C:\\Program Files\\JetBrains\\WebStorm 2024.3.4\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;C:\\Program Files\\JetBrains\\WebStorm 2024.3.5\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   },
   &quot;keyToStringList&quot;: {
@@ -97,6 +94,9 @@
   }
 }</component>
   <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Repos de Git\baneadoporbobi\utils" />
+    </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="D:\REPOSITORIOS DE GIT\baneadoporbobi\utils" />
     </key>
@@ -135,6 +135,19 @@
       <workItem from="1741702532811" duration="17223000" />
       <workItem from="1743202348804" duration="3201000" />
       <workItem from="1743276188563" duration="2370000" />
+      <workItem from="1743289292761" duration="6415000" />
+      <workItem from="1743385850826" duration="952000" />
+      <workItem from="1743444069324" duration="4110000" />
+      <workItem from="1743519948582" duration="3479000" />
+      <workItem from="1743605715475" duration="10684000" />
+      <workItem from="1743644695739" duration="5331000" />
+      <workItem from="1743713874911" duration="43000" />
+      <workItem from="1743771084338" duration="5582000" />
+      <workItem from="1743786990234" duration="4273000" />
+      <workItem from="1743793034530" duration="1003000" />
+      <workItem from="1743813753896" duration="1920000" />
+      <workItem from="1743815787189" duration="1417000" />
+      <workItem from="1743869301868" duration="4247000" />
     </task>
     <task id="LOCAL-00001" summary="new start">
       <option name="closed" value="true" />

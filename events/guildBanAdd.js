@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
-const { AuditLogEvent } = require('discord.js');
-const { getConfig, getChannel, getTimestamp } = require('../utils/customFunctions');
+const { AuditLogEvent, EmbedBuilder } = require('discord.js');
+const { getConfig, getChannel, getTimestamp} = require('../utils/customFunctions');
 const { insertAction } = require('../utils/db');
 
 module.exports = {
@@ -10,11 +10,9 @@ module.exports = {
         console.log(`\n ✔️ [${getTimestamp()}] inicio guildBanAdd`);
 
         const { guild, user: member } = ban;
-        let config = {};
 
-        // Get the configured channel ID
         const channelId = getConfig(guild.id);
-        console.log(`Configured channel ID: ${channelId}`); // Log the configured channel ID
+        //console.log(`Configured channel ID: ${channelId}`); // Log the configured channel ID
         if (!channelId) {
             console.log('Notification channel not set.');
             return;

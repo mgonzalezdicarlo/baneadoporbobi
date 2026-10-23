@@ -43,10 +43,10 @@ module.exports = {
                         try {
                             const victim = await interaction.client.users.fetch(log.user_id);
                             const actionTranslation = actionTranslations[log.action_type] || log.action_type;
-                            return `• **${victim.tag}** ${actionTranslation} el ${new Date(log.timestamp).toLocaleDateString()}`;
+                            return `• **${victim.tag}** ${actionTranslation} el ${new Date(log.timestamp).toLocaleDateString('es-AR')}`;
                         } catch (error) {
                             console.error(`Failed to fetch user with ID ${log.user_id} on userLog command:`, error);
-                            return `• **${log.user_id}** ${log.action_type} el ${new Date(log.timestamp).toLocaleDateString()}`;
+                            return `• **${log.user_id}** ${log.action_type} el ${new Date(log.timestamp).toLocaleDateString('es-AR')}`;
                         }
                     })
                 );

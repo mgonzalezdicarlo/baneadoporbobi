@@ -12,7 +12,6 @@ module.exports = {
         const guild = newMember.guild;
 
         const channelId = getConfig(guild.id);
-        //console.log(`Configured channel ID: ${channelId}`); // Log the configured channel ID
         if (!channelId) {
             console.log('Notification channel not set.');
             return;
@@ -27,7 +26,6 @@ module.exports = {
         const oldTimeout = oldMember.communicationDisabledUntil ? new Date(oldMember.communicationDisabledUntil) : null;
         const newTimeout = newMember.communicationDisabledUntil ? new Date(newMember.communicationDisabledUntil) : null;
 
-
         try {
             // Add a small delay to ensure audit logs are updated
             await new Promise(resolve => setTimeout(resolve, 1000));
@@ -37,6 +35,17 @@ module.exports = {
                 limit: 1,
             });
             const auditLogEntry = auditLogs.entries.first(); // Get the first audit log entry
+
+            // Check if the audit log entry is recent (within a few seconds)
+            const logTime = new Date(auditLogEntry.createdTimestamp);
+            const currentTime = new Date();
+            const timeDifference = (currentTime - logTime) / 1000; // Difference in seconds
+
+            if (timeDifference > 5) {
+                console.log('Audit log entry is too old.');
+                return;
+            }
+
             const auditLogChanges = auditLogEntry.changes; // Get the changes array of the audit log entry
             const [{ key: changeKey, old: oldChangeValue, new: newChangeValue}] = auditLogChanges;
             const {executor, reason} = auditLogEntry;
@@ -52,7 +61,7 @@ module.exports = {
                     console.log(`${newMember.user.tag} was timed out by ${executor.tag}. ${reasonText}. ${durationText}`);
 
                     const embed = {
-                        color: "#5000FF",
+                        color: 0x5000FF,
                         title: 'Un miembro ha sido aislado temporalmente 😬',
                         description: `<@${newMember.id}> fue aislado temporalmente por <@${executor.id}>.`,
                         fields: [
@@ -175,12 +184,9 @@ module.exports = {
                 }
             }
 
-
-
         } catch (error) {
             console.error('Error fetching audit logs:', error); // Log fetching error
         }
-
 
         //console.log('✔️ fin de guildMemberUpdate');
     },
